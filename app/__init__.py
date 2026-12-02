@@ -12,8 +12,8 @@ CORS(
 )
 
 limiter = Limiter(
-    app,
     key_func=get_remote_address,
+    app=app,
     default_limits=["25 per hour", "5 per minute"]
 )
 

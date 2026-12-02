@@ -28,6 +28,13 @@ heroku create
 git push heroku main
 ```
 
+To run the tests:
+
+```bash
+pip install pytest
+python -m pytest tests/
+```
+
 ## Web App
 
 The web app can be accessed at this URL:
@@ -37,6 +44,20 @@ The web app can be accessed at this URL:
 To ask for results about "Cyberpunk 2077", and constrain the response to 10 matches:
 
 > [https://arcane-springs-42307.herokuapp.com/find/?name=\"Cyberpunk 2077\"&n=10][api-example]
+
+### Endpoints
+
+All endpoints are GET and accept two query parameters:
+
+- `name` (required): the game name to look up.
+- `n` (optional, default: 5, max: 100): the number of matches to return.
+
+| Endpoint | Matching method |
+| --- | --- |
+| `/find/`, `/lv/`, `/levenshtein/` | Levenshtein distance |
+| `/dl/`, `/difflib/` | `difflib` similarity |
+
+Missing or invalid parameters return a `400` error with a JSON error message.
 
 ## CORS and rate-limits
 
