@@ -1,4 +1,5 @@
 import json
+from functools import lru_cache
 from pathlib import Path
 
 
@@ -17,11 +18,13 @@ def get_fname_for_lower_case_texts():
     return fname
 
 
+@lru_cache(maxsize=None)
 def load_app_ids():
     fname = get_data_folder() + "app_ids.json"
     return [int(app_id) for app_id in load_json(fname)]
 
 
+@lru_cache(maxsize=None)
 def load_app_names():
     fname = get_data_folder() + "app_names.json"
     return load_json(fname)
@@ -46,6 +49,7 @@ def generate_database_with_lower_case_text():
     return
 
 
+@lru_cache(maxsize=None)
 def load_app_names_lower_case():
     fname = get_fname_for_lower_case_texts()
     if not Path(fname).exists():

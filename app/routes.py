@@ -3,6 +3,28 @@ from flask import jsonify, request
 from app import app
 from app.match_utils import find_most_similar_game_names
 
+MAX_NUM_MATCHES = 100
+
+
+def parse_query_params():
+    query_name = request.args.get("name", "")
+    if not query_name:
+        return None, None, (jsonify({"error": "Missing required query parameter: name"}), 400)
+
+    num_matches = request.args.get("n", None)
+    if num_matches is not None:
+        try:
+            num_matches = int(num_matches)
+        except ValueError:
+            return None, None, (jsonify({"error": "Query parameter 'n' must be an integer"}), 400)
+        if not 1 <= num_matches <= MAX_NUM_MATCHES:
+            return None, None, (
+                jsonify({"error": f"Query parameter 'n' must be between 1 and {MAX_NUM_MATCHES}"}),
+                400,
+            )
+
+    return query_name, num_matches, None
+
 
 @app.route("/")
 def main():
@@ -13,8 +35,9 @@ def main():
 @app.route("/lv/")
 @app.route("/levenshtein/")
 def find_game_name_with_lv():
-    query_name = request.args.get("name", "")
-    num_matches = request.args.get("n", None)
+    query_name, num_matches, error = parse_query_params()
+    if error is not None:
+        return error
     data = find_most_similar_game_names(
         query_name,
         num_matches,
@@ -26,8 +49,9 @@ def find_game_name_with_lv():
 @app.route("/dl/")
 @app.route("/difflib/")
 def find_game_name_with_difflib():
-    query_name = request.args.get("name", "")
-    num_matches = request.args.get("n", None)
+    query_name, num_matches, error = parse_query_params()
+    if error is not None:
+        return error
     data = find_most_similar_game_names(
         query_name,
         num_matches,
