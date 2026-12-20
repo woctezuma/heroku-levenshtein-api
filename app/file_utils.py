@@ -10,23 +10,23 @@ def load_json(fname):
 
 
 def get_data_folder():
-    return "data/"
+    return Path(__file__).resolve().parent.parent / "data"
 
 
 def get_fname_for_lower_case_texts():
-    fname = get_data_folder() + "app_names_lower_case.json"
+    fname = get_data_folder() / "app_names_lower_case.json"
     return fname
 
 
 @lru_cache(maxsize=None)
 def load_app_ids():
-    fname = get_data_folder() + "app_ids.json"
+    fname = get_data_folder() / "app_ids.json"
     return [int(app_id) for app_id in load_json(fname)]
 
 
 @lru_cache(maxsize=None)
 def load_app_names():
-    fname = get_data_folder() + "app_names.json"
+    fname = get_data_folder() / "app_names.json"
     return load_json(fname)
 
 

@@ -7,7 +7,9 @@ app = Flask(__name__)
 CORS(
     app,
     resources={
-        r"/find/*": {"origins": ["https://woctezuma.github.io", "http://localhost:5000"]}
+        r"/(?:find|lv|levenshtein|dl|difflib)/?": {
+            "origins": ["https://woctezuma.github.io", "http://localhost:5000"]
+        }
     },
 )
 

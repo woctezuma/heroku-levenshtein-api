@@ -2,13 +2,19 @@ import difflib
 
 import Levenshtein as lv
 
+MIN_MATCH_SCORE = 0.6
+
 
 def compute_distance_with_lv(word, possibilities):
-    distances = [lv.distance(word, s) for s in possibilities]
+    distances = [
+        lv.distance(word, s) / max(len(word), len(s), 1) for s in possibilities
+    ]
     return distances
 
 
-def compute_distance_with_difflib(word, possibilities, cutoff=0.6, junk_str=""):
+def compute_distance_with_difflib(
+    word, possibilities, cutoff=MIN_MATCH_SCORE, junk_str=""
+):
     # Reference: https://docs.python.org/3/library/difflib.html#difflib.get_close_matches
 
     s = difflib.SequenceMatcher(isjunk=lambda x: x in junk_str)
