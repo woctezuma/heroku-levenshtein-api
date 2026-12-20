@@ -4,12 +4,27 @@ from app import app
 from app.match_utils import find_most_similar_game_names
 
 MAX_NUM_MATCHES = 100
+MAX_QUERY_LENGTH = 200
 
 
 def parse_query_params():
-    query_name = request.args.get("name", "")
+    query_name = request.args.get("name", "").strip()
     if not query_name:
-        return None, None, (jsonify({"error": "Missing required query parameter: name"}), 400)
+        return None, None, (
+            jsonify({"error": "Missing or blank required query parameter: name"}),
+            400,
+        )
+    if len(query_name) > MAX_QUERY_LENGTH:
+        return None, None, (
+            jsonify(
+                {
+                    "error": (
+                        f"Query parameter 'name' must be at most {MAX_QUERY_LENGTH} characters"
+                    )
+                }
+            ),
+            400,
+        )
 
     num_matches = request.args.get("n", None)
     if num_matches is not None:
